@@ -1,0 +1,13 @@
+{
+  "name": "question-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Practice app for the student-submitted question bank (Google Sheet)",
+  "scripts": {
+    "start": "node server.js",
+    "offline": "OFFLINE=1 node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="title">
+        <h1>Question trainer</h1>
+        <div id="source" class="source" aria-live="polite">Loading…</div>
+      </div>
+      <div class="top-actions">
+        <button id="clear-saved" class="btn ghost" title="Delete saved answers and settings from this browser">Clear saved data</button>
+        <button id="reload" class="btn ghost" title="Re-download the Google Sheet">↻ Reload sheet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="panel" aria-labelledby="gen-h">
+      <h2 id="gen-h">Generate a set</h2>
+      <div class="gen">
+        <div class="field grow">
+          <div class="label-row">
+            <span class="label">Lecture type (Prednáška)</span>
+            <span class="links"><button class="link" id="types-all">all</button> · <button class="link" id="types-none">none</button></span>
+          </div>
+          <div id="types" class="chips" role="group" aria-label="Lecture types"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="count">Number of questions</label>
+          <input id="count" type="number" min="1" inputmode="numeric" placeholder="all">
+          <div id="pool" class="hint"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="wl">Write-in length limit</label>
+          <input id="wl" type="number" min="1" inputmode="numeric" placeholder="off">
+          <div id="wl-hint" class="hint wl-hint"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="seed">Seed</label>
+          <div class="seed-row">
+            <input id="seed" type="text" autocomplete="off" spellcheck="false">
+            <button id="dice" class="btn ghost" title="New random seed" aria-label="New random seed">🎲</button>
+          </div>
+          <div class="hint">Same seed + same filters = same order</div>
+        </div>
+        <div class="field end"><button id="generate" class="btn primary">Generate</button></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="stats-h">
+      <div class="stats-head">
+        <h2 id="stats-h">Statistics</h2>
+        <div class="seg" role="group" aria-label="Statistics scope">
+          <button id="scope-deck" class="on" aria-pressed="true">Current set</button>
+          <button id="scope-all" aria-pressed="false">All valid questions</button>
+        </div>
+      </div>
+      <div id="stats"></div>
+    </section>
+
+    <div class="progress" id="progress" role="region" aria-label="Progress">
+      <div class="progress-text">
+        <strong>Correct <span id="p-correct">0</span> / Total <span id="p-total">0</span></strong>
+        <span class="muted"><span id="p-checked">0</span> checked · <span id="p-wrong">0</span> wrong</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar-ok"></i><i id="bar-bad"></i></div>
+      <div class="progress-actions">
+        <button id="check-all" class="btn primary">Check all</button>
+        <button id="reset-all" class="btn ghost">Reset all</button>
+      </div>
+      <div id="p-note" class="saved-note"></div>
+    </div>
+
+    <section id="deck" aria-label="Questions"></section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
